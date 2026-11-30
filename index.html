@@ -84,7 +84,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 </style>
 </head>
 <body>
-<header><h1 id="title">Block Log</h1><button id="menuBtn" type="button">Export / backup</button></header>
+<header><h1 id="title">Block Log</h1><button id="menuBtn" type="button">Menu</button></header>
 
 <main id="listView">
   <div class="stats" id="stats"></div>
@@ -135,6 +135,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 
 <script>
 {
+const APP_VERSION="1.6";
 // Sites of care are entirely user-defined. Former built-in list, kept only to migrate existing installs:
 const OLD_SITES=["Nelspruit Mediclinic","Nelspruit Mediclinic Day Clinic","Cure Day Mbombela","Lowveld Eye Institute","Busamed Lowveld Hospital","Surgiclinic"];
 const TIMEOUT=[["patient","Correct patient (2 identifiers)"],["consent","Consent for block confirmed"],["procedure","Surgical procedure & site confirmed"],["side","Block side confirmed & site marked visible"],["blockType","Planned block confirmed"],["allergies","Allergies checked"],["coag","Anticoagulants / coagulation checked"],["monitoring","Monitoring applied (ECG, SpO₂, NIBP)"],["iv","IV access in place"],["resus","Resuscitation equipment & lipid emulsion available"],["sbyb","Stop-before-you-block repeated immediately before needle"]];
@@ -511,7 +512,12 @@ $("#menuBtn").onclick=()=>{
   <label class="chip" style="margin-top:8px"><input type="checkbox" id="rcTxt" ${rcPref().txt?"checked":""}> Include free-text fields (check them for names first)</label>
   <button class="btn pri" id="rcDataBtn" style="margin-top:12px">Save de-identified REDCap data</button>
   <button class="btn" id="rcShareBtn">Share de-identified REDCap data…</button>
-  <button class="btn" id="rcDictBtn">Save REDCap data dictionary (project setup)</button>`);
+  <button class="btn" id="rcDictBtn">Save REDCap data dictionary (project setup)</button>
+  <h2 style="margin-top:18px">About Block Log</h2>
+  <p style="font-size:14px;margin-top:0">Version ${APP_VERSION} · © Reinier Swart</p>
+  <p style="font-size:14px"><b>Privacy:</b> everything you record stays on this phone. There is no account and no Block Log server; the developer receives none of your data. Sticker photos are read on the phone and deleted straight away. Files leave the phone only when you export or share them yourself.${N?" On Android, the text-recognition component (Google ML Kit) sends Google anonymous technical diagnostics (device model, Android version, app version, performance and error data) — never the photo or the text it reads.":""}</p>
+  <p style="font-size:14px"><b>Disclaimer:</b> Block Log is a personal record-keeping tool for clinicians. It does not give clinical advice, is not a medical device and does not replace the patient's medical record. You are responsible for the accuracy of what you record and for handling patient information in line with POPIA and your institution's rules.</p>
+  <p style="font-size:14px">Full privacy policy: <a href="https://drrswartanaesthesia-cyber.github.io/blocklog-web/privacy.html">drrswartanaesthesia-cyber.github.io/blocklog-web/privacy.html</a><br>Support: ondemandacademic@gmail.com</p>`);
   const rcOpts=()=>{const o={code:($("#rcCode").value.toUpperCase().replace(/[^A-Z0-9]/g,"")||"BL"),fac:$("#rcFac").checked,txt:$("#rcTxt").checked};try{localStorage.setItem("rcPref",JSON.stringify(o))}catch(e){}return o};
   $("#rcDataBtn").onclick=()=>{const o=rcOpts();io.save(`blocklog_redcap_${o.code}_${stamp()}.csv`,"text/csv",rcData(o))};
   $("#rcShareBtn").onclick=()=>{const o=rcOpts();io.share(`blocklog_redcap_${o.code}_${stamp()}.csv`,"text/csv",rcData(o))};

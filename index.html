@@ -53,7 +53,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .hide{display:none!important}
 .alert{background:var(--warn);border:1px solid var(--part);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 .rec{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;font:inherit;color:var(--ink)}
-.rec .t{display:flex;justify-content:space-between;gap:8px;font-weight:650}
+.rec .t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-weight:650}
+.rec .t span:last-child{flex:none}
 .rec .s{color:var(--mute);font-size:14px;margin-top:2px}
 .tag{display:inline-block;font-size:12px;font-weight:650;border-radius:6px;padding:2px 7px;margin:6px 6px 0 0;background:var(--pri2);color:var(--pri)}
 .tag.no{background:transparent;border:1px solid var(--no);color:var(--no)}
@@ -88,7 +89,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 
 <main id="listView">
   <div class="stats" id="stats"></div>
-  <div class="filters"><input id="q" type="search" placeholder="Search file no., block, site…" aria-label="Search records"><select id="period" aria-label="Period"><option value="all">All time</option><option value="30">Last 30 days</option><option value="365">Last 12 months</option></select></div>
+  <div class="filters"><input id="q" type="search" placeholder="Search records" aria-label="Search records"><select id="period" aria-label="Period"><option value="all">All time</option><option value="30">Last 30 days</option><option value="365">Last 12 months</option></select></div>
   <div id="list"></div>
 </main>
 
